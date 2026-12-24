@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /history
+Disallow: /auth
+Disallow: /settings
+Disallow: /voice
+Disallow: /share/
+Sitemap: %VITE_SITE_URL%/sitemap.xml

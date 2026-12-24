@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The ToneSwap mark (DESIGN.md "Logo", src/components/ui/Logo.tsx): a struck
+       line over its replacement and a cursor, on the dark canvas. 32-unit grid:
+       every edge is a whole unit, so it stays sharp at 16, 32 and 64 px. The
+       hairline edge keeps the tile visible on dark browser tabs. The 16 px PNG
+       and .ico use brand/mark-16.svg, placed by hand on the pixel grid. -->
+  <path d="M16 0C24.6 0 28.4 0 30.2 1.8C32 3.6 32 7.4 32 16C32 24.6 32 28.4 30.2 30.2C28.4 32 24.6 32 16 32C7.4 32 3.6 32 1.8 30.2C0 28.4 0 24.6 0 16C0 7.4 0 3.6 1.8 1.8C3.6 0 7.4 0 16 0Z" fill="#0F1011"/>
+  <path d="M16 0C24.6 0 28.4 0 30.2 1.8C32 3.6 32 7.4 32 16C32 24.6 32 28.4 30.2 30.2C28.4 32 24.6 32 16 32C7.4 32 3.6 32 1.8 30.2C0 28.4 0 24.6 0 16C0 7.4 0 3.6 1.8 1.8C3.6 0 7.4 0 16 0Z" fill="none" stroke="#2A2C31" stroke-width="0.5" transform="translate(0.25 0.25) scale(0.984375)"/>
+  <rect x="6" y="8" width="20" height="6" rx="1.5" fill="#F7F8F8" opacity="0.2"/>
+  <rect x="6" y="10" width="20" height="2" fill="#D4573F"/>
+  <rect x="6" y="18" width="12" height="6" rx="1.5" fill="#F7F8F8"/>
+  <rect x="20" y="16" width="2" height="10" rx="1" fill="#F7F8F8"/>
+</svg>

@@ -1,0 +1,55 @@
+# ToneSwap
+
+> ToneSwap fixes an email before you send it. Its agent reads your draft, says how it comes across, plans what to change, rewrites it in your own voice with every change tracked, and checks that the names, dates, numbers and questions from your draft are still there.
+
+ToneSwap is for people who write a lot of email at work and want it to sound like them, not like generic AI. It learns a voice profile from writing the user pastes (sent emails work best): sentence length, word choice, punctuation, and how they open and close an email. Rewrites follow that profile and any writing rules the user sets, such as "British spelling" or "never say per my last email".
+
+## What it does
+
+- **Workspace actions:** Polish (fixes spelling, grammar and punctuation, nothing else), Friendlier, Formal and Shorter, plus an optional instruction such as "say no politely" and an optional recipient (manager, client, colleague, recruiter or direct report).
+- **Agent steps:** Read (how the draft lands), Plan (what will change), Rewrite (tracked changes), Check (names, dates, numbers, links and questions kept, or flagged as missing), Next (run another action on the result).
+- **Situations:** pages for common emails (saying no, following up, apologizing, asking politely, replying) with prompts tuned for each.
+- **Voice profile and score:** a profile learned from the user's own writing, plus a score for how closely a rewrite matches it, shown for rewrites of 40 words or more.
+- **Email tone checker:** free, no sign-up; says how an email will come across and what to change.
+- **Essay rewriter:** academic styles for students. Essay paragraph is free; Research paper, Discussion post, Email to professor and Thesis section come with Pro.
+
+## Plans
+
+- **Without an account:** 3 rewrites a day, up to 300 words.
+- **Free account:** every new account gets 14 days of Pro with no credit card, then 5 rewrites a day, up to 300 words.
+- **Pro:** $9.99 a month or $79 a year. 100 rewrites a day, up to 3,000 words, the Pro academic styles, and the larger model.
+
+## Privacy
+
+- Text is sent to Anthropic to generate the rewrite.
+- Writing samples stay on the user's account and are never used for other users' profiles.
+
+## Main pages
+
+- [Home](%VITE_SITE_URL%/): the agent and a live demo
+- [Pricing](%VITE_SITE_URL%/pricing): plans and the free trial
+- [Rewrite in my voice](%VITE_SITE_URL%/rewrite-in-my-voice): how voice matching works
+- [Professional email rewriter](%VITE_SITE_URL%/professional-email-rewriter)
+- [Email tone checker](%VITE_SITE_URL%/email-tone-checker): free, no sign-up; how an email will come across before you send it
+- [Tone changer](%VITE_SITE_URL%/tone-changer)
+- [Paraphrase tool](%VITE_SITE_URL%/paraphrase-tool)
+- [Essay rewriter](%VITE_SITE_URL%/essay-rewriter)
+
+## Rewrite guides by situation
+
+- [How to say no politely in an email](%VITE_SITE_URL%/email/say-no)
+- [Follow-up email after no response](%VITE_SITE_URL%/email/follow-up)
+- [How to apologize professionally in an email](%VITE_SITE_URL%/email/apology)
+- [How to ask politely in an email](%VITE_SITE_URL%/email/ask-politely)
+- [How to reply to an email professionally](%VITE_SITE_URL%/email/reply)
+- [Email](%VITE_SITE_URL%/rewrite/email)
+- [Cold email](%VITE_SITE_URL%/rewrite/cold-email)
+- [Slack message](%VITE_SITE_URL%/rewrite/slack-message)
+- [Cover letter](%VITE_SITE_URL%/rewrite/cover-letter)
+- [Performance review](%VITE_SITE_URL%/rewrite/performance-review)
+
+## Optional
+
+- [Blog](%VITE_SITE_URL%/blog): guides on tone and email writing
+- [How to change the tone of your writing](%VITE_SITE_URL%/blog/change-tone-guide)
+- [Email rewrite checklist](%VITE_SITE_URL%/blog/email-rewrite-checklist)

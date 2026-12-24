@@ -1,0 +1,23 @@
+{
+  "name": "ToneSwap",
+  "short_name": "ToneSwap",
+  "description": "Fix any email before you hit Send. ToneSwap's agent reads your draft, makes a plan and rewrites it in your own voice. Free to try.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F1011",
+  "theme_color": "#0F1011",
+  "icons": [
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# Environment files with secrets
+backend/.env
+/.env
+*.local
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Database
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
+
+# Node and build output
+node_modules/
+frontend/dist/
+dist/
+build/
+/package-lock.json
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+*.swp

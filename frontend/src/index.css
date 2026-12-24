@@ -1,0 +1,246 @@
+/* Schibsted Grotesk, self-hosted (SIL OFL, see assets/fonts/OFL.txt), variable
+   weight 400 to 900. index.html preloads it for returning visitors only: on a
+   first visit a preload competes with the CSS and delays first paint, so text
+   shows in the metric-matched fallback below and swaps without moving. */
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('./assets/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('./assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('./assets/fonts/schibsted-grotesk-latin-wght-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('./assets/fonts/schibsted-grotesk-latin-ext-wght-italic.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* Metric-matched fallback: Arial scaled to Schibsted Grotesk's width and line
+   box, so the swap causes no visible reflow. */
+@font-face {
+  font-family: 'Schibsted Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 100 500;
+  size-adjust: 103.7%;
+  ascent-override: 94.5%;
+  descent-override: 25.1%;
+  line-gap-override: 0%;
+}
+/* Headings are 600: map them to real Arial Bold, not a synthesized bold. */
+@font-face {
+  font-family: 'Schibsted Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 900;
+  size-adjust: 99.7%;
+  ascent-override: 98.3%;
+  descent-override: 26.1%;
+  line-gap-override: 0%;
+}
+
+/* Theme variables. Neutrals only, plus redline (deletions) and live (the agent
+   working). */
+:root {
+  --color-bg: 255 255 255;          /* #FFFFFF */
+  --color-surface: 255 255 255;     /* #FFFFFF, raised panels sit on a border */
+  --color-surface-hover: 247 247 248; /* #F7F7F8, subtle fill */
+  --color-text: 11 12 13;           /* #0B0C0D */
+  --color-border: 230 230 232;      /* #E6E6E8 */
+  --color-border-strong: 212 212 216; /* #D4D4D8 */
+  --color-overlay: 0 0 0;
+  --color-muted: 107 111 118;       /* #6B6F76 */
+  --color-redline: 179 64 47;       /* #B3402F, deletions in tracked changes only */
+  --color-live: 16 158 94;          /* #109E5E, the agent while it is working, nothing else */
+}
+
+.dark {
+  --color-bg: 15 16 17;             /* #0F1011 */
+  --color-surface: 22 23 24;        /* #161718 */
+  --color-surface-hover: 28 29 31;  /* #1C1D1F */
+  --color-text: 247 248 248;        /* #F7F8F8 */
+  --color-border: 35 37 41;         /* #232529 */
+  --color-border-strong: 46 49 54;  /* #2E3136 */
+  --color-overlay: 255 255 255;     /* white overlay for low-alpha hovers */
+  --color-muted: 138 143 152;       /* #8A8F98 */
+  --color-redline: 212 87 63;       /* #D4573F */
+  --color-live: 52 214 134;         /* #34D686 */
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Smooth scroll for anchor links; html:focus-within avoids Chrome's
+     find-in-page slow-scroll bug. Do not put overflow-x: hidden on html. */
+  html:focus-within {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html:focus-within {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: rgb(var(--color-bg));
+    color: rgb(var(--color-text));
+    font-family: 'Schibsted Grotesk', 'Schibsted Fallback', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    overscroll-behavior-y: none;
+  }
+
+  /* Set by index.html when a token is stored: hides signed-out elements of a
+     prerendered page until React hydrates, so "Sign in" never flashes. */
+  .ts-has-token .ts-signed-out-only {
+    display: none !important;
+  }
+
+  /* The HTML skeleton fades in only after 150ms, so a fast reload never
+     flashes it between two drawn pages. */
+  .ts-shell-skeleton {
+    animation: tsShellIn 0.2s ease-out 0.15s both;
+  }
+  /* App routes get the sidebar skeleton, everything else the site's. */
+  .ts-app-skeleton { display: none; }
+  .ts-app .ts-app-skeleton { display: flex; }
+  .ts-app .ts-site-skeleton { display: none; }
+  @keyframes tsShellIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ts-shell-skeleton { animation: none; }
+  }
+
+  /* Set by the pre-paint script in index.html when the served snapshot is not
+     this page; main.tsx removes it once React has rendered. */
+  html.ts-hold #root {
+    visibility: hidden;
+  }
+
+  ::selection {
+    background-color: rgb(var(--color-text) / 0.18);
+    color: rgb(var(--color-text));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-text) / 0.45);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Inputs show focus with their border colour instead. */
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: none;
+  }
+
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-txt hover:bg-txt/90 text-bg font-sans font-medium px-6 py-3 rounded-md transition-[opacity,background-color] duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-overlay/5 border border-bdr hover:border-bdr-strong text-txt/60 hover:text-txt font-sans font-medium px-4 py-2 rounded-md transition-[background-color,border-color,color] duration-200;
+  }
+}
+
+/* The overlay var flips with the theme, so one opacity works in both. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-overlay) / 0.08);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-overlay) / 0.18);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--color-overlay) / 0.12) transparent;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+textarea {
+  resize: none;
+}
+
+/* Remove 300ms tap delay on interactive elements on iOS. */
+button,
+.btn-primary,
+.btn-ghost {
+  touch-action: manipulation;
+}
+
+/* iOS Safari zooms on focus of inputs under 16px. */
+@supports (-webkit-touch-callout: none) {
+  input, textarea, select {
+    font-size: max(16px, 1rem);
+  }
+}
+
+/* Agent motion: only while the agent is working. */
+@keyframes agent-scan { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+@keyframes agent-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes agent-caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.agent-scan { animation: agent-scan 1.6s ease-in-out infinite; }
+.agent-pulse { animation: agent-pulse 1.2s ease-in-out infinite; }
+.agent-caret { animation: agent-caret 1s steps(1) infinite; }
+/* A step or line the agent just produced. */
+@keyframes agent-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.agent-in { animation: agent-in 0.3s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .agent-scan, .agent-pulse, .agent-caret, .agent-in,
+  .animate-overlay-in, .animate-modal-in { animation: none; }
+}
