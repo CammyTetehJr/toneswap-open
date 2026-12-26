@@ -2,6 +2,8 @@
 
 ToneSwap rewrites work messages in your own voice before you send them. Paste a draft, pick an action (Polish, Friendlier, Formal or Shorter) and say who it is for. An agent reads the draft, plans the change and streams the rewrite as it writes. It learns how you write from your own writing samples, then scores how close each rewrite is to your voice.
 
+![The agent rewriting an email: tracked changes on the left, the read, plan, rewrite and check steps on the right](docs/screenshot.png)
+
 It ran as a hosted product from 2026 until it shut down in December 2026. This repository is the full source, released under the MIT license.
 
 ## Features
